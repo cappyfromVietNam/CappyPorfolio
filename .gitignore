@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & local files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Local notes & internal agent docs
+AGENTS.md
+DESIGN.md
+toàn-bộ-nội-dung-website-capy-studio.txt
+.taste-skill/
+.impeccable/

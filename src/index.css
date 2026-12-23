@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #110f0d;
+  --color-deepslate: #1a1714;
+  --color-spruce: #24201b;
+  --color-slot: #141210;
+  --color-moss: #222a23;
+
+  --color-stone-line: rgba(242, 236, 225, 0.09);
+  --color-stone-strong: rgba(242, 236, 225, 0.18);
+
+  --color-birch: #f2ece1;
+  --color-sandstone: #b8ab99;
+  --color-slate: #8d806f;
+
+  --color-amber: #e39a4b;
+  --color-amber-soft: rgba(227, 154, 75, 0.14);
+  --color-amber-border: rgba(227, 154, 75, 0.36);
+
+  --color-emerald: #46c47e;
+  --color-emerald-soft: rgba(70, 196, 126, 0.12);
+  --color-emerald-border: rgba(70, 196, 126, 0.38);
+
+  --color-capy-light: #c99768;
+  --color-capy-base: #a6744c;
+  --color-capy-shade: #744c2e;
+
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Chivo Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-capy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-obsidian);
+    color: var(--color-birch);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-obsidian);
+    color: var(--color-birch);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    caret-color: var(--color-amber);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(227, 154, 75, 0.28);
+    color: var(--color-birch);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  label {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+
+  /* Custom warm deepslate scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-obsidian);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #302a24;
+    border: 2px solid var(--color-obsidian);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #423a31;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.capy-container {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 1840px;
+  padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+/* Subtle 24px Minecraft block grid used sparingly in hero & crafting table */
+.voxel-grid-bg {
+  background-image: linear-gradient(
+      to right,
+      rgba(242, 236, 225, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(242, 236, 225, 0.03) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
+}
+
+/* Crisp pixel-art scaling for Minecraft sprites */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Minecraft tooltip inner hairline border */
+.mc-tooltip {
+  background-color: #120f14;
+  border: 1px solid rgba(242, 236, 225, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(227, 154, 75, 0.22);
+}
+
+/* Subtle Minecraft inventory slot bevel without heavy shadows */
+.slot-bevel {
+  box-shadow: inset 0 1px 0 rgba(242, 236, 225, 0.08),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.42);
+}
+
+.slot-recessed {
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.45),
+    inset 0 -1px 0 rgba(242, 236, 225, 0.05);
+}
+
+.capy-btn-primary {
+  background-color: var(--color-birch);
+  color: var(--color-obsidian);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 rgba(17, 15, 13, 0.18);
+  transition: background-color 180ms var(--ease-capy),
+    border-color 180ms var(--ease-capy),
+    transform 180ms var(--ease-capy);
+}
+
+.capy-btn-primary:hover {
+  background-color: #fbf7f0;
+  transform: translateY(-1px);
+}
+
+.capy-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.capy-btn-secondary {
+  background-color: var(--color-spruce);
+  color: var(--color-birch);
+  border: 1px solid var(--color-stone-line);
+  box-shadow: inset 0 1px 0 rgba(242, 236, 225, 0.08),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.36);
+  transition: background-color 180ms var(--ease-capy),
+    border-color 180ms var(--ease-capy),
+    color 180ms var(--ease-capy),
+    transform 180ms var(--ease-capy);
+}
+
+.capy-btn-secondary:hover {
+  background-color: #2d2822;
+  border-color: var(--color-stone-strong);
+  transform: translateY(-1px);
+}
+
+.capy-btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.capy-btn-emerald {
+  background-color: var(--color-emerald);
+  color: #0b1911;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -2px 0 rgba(11, 25, 17, 0.26);
+  transition: background-color 180ms var(--ease-capy),
+    transform 180ms var(--ease-capy);
+}
+
+.capy-btn-emerald:hover {
+  background-color: #56cf8c;
+  transform: translateY(-1px);
+}
+
+.capy-btn-emerald:active {
+  transform: translateY(1px);
+}
+
+.capy-card-hover {
+  transition: border-color 200ms var(--ease-capy),
+    background-color 200ms var(--ease-capy),
+    transform 200ms var(--ease-capy);
+}
+
+.capy-card-hover:hover {
+  border-color: var(--color-stone-strong);
+  transform: translateY(-2px);
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 72px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.capy-link {
+  text-underline-offset: 4px;
+}
+
+.capy-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-capy),
+    transform 420ms var(--ease-capy);
+}
+
+.capy-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .capy-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes capy-settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes capy-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes capy-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.capy-enter {
+  animation: capy-settle 380ms var(--ease-capy) both;
+}
+
+.capy-enter-late {
+  animation: capy-settle 420ms var(--ease-capy) 90ms both;
+}
+
+.capy-tab-in {
+  animation: capy-tab-in 280ms var(--ease-capy) both;
+}
+
+.capy-item-in {
+  animation: capy-item-in 220ms var(--ease-capy) both;
+}
